@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação ECL · Demonstração</title>
+<meta name="description" content="Demonstração da Avaliação ECL: avaliação por competências para cursos profissionais de Cozinha, com dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E7;--paper:#FFFDF8;--ink:#23211D;--muted:#6B655B;--line:#E4DCCB;--copper:#B5652B;--copper-soft:#F3E3D3;--sage:#6E8B6A;--sage-soft:#E4ECDF;--red:#B3412E;--red-soft:#F6DED8;--amber:#C08A1E;--amber-soft:#F7ECCF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+.mono{font-family:'JetBrains Mono',monospace}
+header{background:var(--ink);color:var(--cream);padding:18px 24px}
+.top{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand h1{font-size:24px}
+.brand p{margin:2px 0 0;font-size:13px;color:#CFC6B5}
+.badge{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #CFC6B5;border-radius:999px;padding:5px 12px;color:#CFC6B5}
+.intro{max-width:1080px;margin:18px auto 0;padding:0 24px;color:var(--muted);font-size:14px}
+nav{max-width:1080px;margin:16px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+nav button{all:unset;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+nav button .n{font-family:'JetBrains Mono',monospace;font-weight:600;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px;flex:none}
+nav button .t{font-size:13px;font-weight:600;line-height:1.25}
+nav button .t small{display:block;font-weight:400;color:var(--muted)}
+nav button.on{border-color:var(--copper);box-shadow:0 0 0 2px var(--copper-soft)}
+nav button.on .n{background:var(--copper);color:#fff}
+main{max-width:1080px;margin:16px auto 48px;padding:0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);font-weight:600;margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:4px}
+.t-app{background:var(--copper-soft);color:#7A3E12}.t-sub{background:var(--sage-soft);color:#3E5A3B}.t-mic{background:#ECE7DD;color:#5A5348}.t-obr{background:var(--ink);color:var(--cream)}.t-knw{background:#E3E8F2;color:#34466B}.t-ati{background:#F1E4F0;color:#6B3466}
+.tree{margin:10px 0 0;padding:0;list-style:none}
+.tree li{margin:6px 0}
+.tree ul{list-style:none;margin:4px 0 0 18px;padding-left:12px;border-left:2px solid var(--line)}
+.btn{all:unset;cursor:pointer;background:var(--copper);color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sage{background:var(--sage)}
+.btn:disabled{opacity:.4;cursor:default}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.levels button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;line-height:1.3;background:#fff;text-align:left}
+.levels button b{display:block;font-family:'JetBrains Mono',monospace;font-size:16px}
+.levels button.on{border-color:var(--copper);background:var(--copper-soft)}
+.sublist{margin-top:12px;padding:12px 14px;background:#FBF7EE;border-radius:10px;border:1px dashed var(--line)}
+.micro{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.micro:first-of-type{border-top:0}
+.yn button{all:unset;cursor:pointer;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;margin-left:4px;background:#fff}
+.yn button.on.s{background:var(--sage-soft);border-color:var(--sage)}
+.yn button.on.n{background:var(--red-soft);border-color:var(--red)}
+.check{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.check button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:#fff}
+.check button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-family:'JetBrains Mono',monospace}
+tr.flag td{background:var(--amber-soft)}
+.alert{font-size:12px;color:#7A5A10}
+.pill{font-family:'JetBrains Mono',monospace;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--line)}
+.ok{color:var(--sage);font-weight:600}
+.note{font-size:12px;color:var(--muted)}
+.score{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px}
+.g-hi{color:#3E5A3B}.g-mid{color:#7A5A10}.g-lo{color:var(--red)}
+footer{max-width:1080px;margin:0 auto 40px;padding:0 24px;color:var(--muted);font-size:12px}
+@media (max-width:760px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.levels{grid-template-columns:1fr}}
+@media print{header,nav,.intro,footer,.noprint{display:none}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><h1>Avaliação ECL</h1><p>Avaliação por competências para cursos profissionais de Cozinha</p></div>
+  <span class="badge">Demonstração · dados fictícios</span>
+</div></header>
+<p class="intro">Esta é uma demonstração com uma turma inventada. Mostra o percurso de uma aula prática: o professor publica o plano, cada aluno faz a autoavaliação, o professor só retifica o que a aplicação sinaliza, e a pauta calcula-se sozinha. <span lang="en"><i>English: a demo of a competency-based assessment app for vocational cooking courses, with fictional data.</i></span></p>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Avaliação ECL · demonstração sem dados reais. Escala de autoavaliação de 5 níveis (×4 → 0 a 20). Pesos da pauta apenas para demonstração.</footer>
+<script>
+const NIVEIS={5:'Fiz bem e sei que fiz bem',4:'Fiz sozinho/a e ficou, mas ainda preciso de treinar mais um pouco',3:'Fiz, mas ainda precisei de ajuda',2:'Não me saiu bem, preciso de voltar a repetir',1:'Ainda não fiz — não tentei ou não quis'};
+const PLANO={data:'Terça-feira · 10h00 às 13h00',turma:'Turma Demo · 1.º ano',uc:'Molhos e Fundos (UC de exemplo)',ficha:'Ficha técnica · Molhos de base',
+ obr:['Higiene pessoal e fardamento completo','Temperaturas e HACCP registados no KitchenFlow','Segurança no posto de trabalho'],
+ knw:['Família dos molhos-mãe e derivados','Conservação e regeneração de molhos'],
+ ati:['Organização','Responsabilidade','Autocontrolo'],
+ apps:[
+  {id:'bech',nome:'Molho Béchamel',subs:[
+   {id:'b1',nome:'Pesar e preparar a mise en place',micros:['Quantidades certas da ficha técnica','Posto limpo e organizado']},
+   {id:'b2',nome:'Fazer o roux branco',micros:['Roux cozinhado sem ganhar cor','Manteiga e farinha bem envolvidas']},
+   {id:'b3',nome:'Incorporar o leite e engrossar',micros:['Molho sem grumos','Consistência nappe (cobre a colher)']},
+   {id:'b4',nome:'Temperar e coar',micros:['Sal, pimenta e noz-moscada equilibrados','Textura lisa depois de coar']}]},
+  {id:'fund',nome:'Fundo Claro de Ave',subs:[
+   {id:'f1',nome:'Branquear os ossos',micros:['Espuma retirada','Ossos limpos antes do fundo']},
+   {id:'f2',nome:'Cozer em lume brando',micros:['Fundo sem ferver em cachão','Mirepoix no tempo certo']},
+   {id:'f3',nome:'Coar, arrefecer e registar',micros:['Fundo límpido','Arrefecimento registado no KitchenFlow']}]}]};
+const ALUNOS=['Ana Ribeiro','Bruno Tavares','Carla Mendes','Duarte Lopes','Eva Moreira','Filipe Santos','Gabriela Nunes','Hugo Pires'];
+// autoavaliações fictícias já feitas (o aluno escolhido no passo 2 substitui a sua)
+const SEED={
+ 'Ana Ribeiro':{pont:'Sim',farda:'Sim',apps:{bech:4,fund:5},ati:['Organização',4],kf:true},
+ 'Bruno Tavares':{pont:'Sim',farda:'Sim',apps:{bech:5,fund:5},ati:['Responsabilidade',5],kf:false},
+ 'Carla Mendes':{pont:'Atrasado 10 min',farda:'Sim',apps:{bech:3,fund:4},ati:['Autocontrolo',3],kf:true,subs:{b1:4,b2:4,b3:2,b4:4},micros:{'b3-0':false,'b3-1':true}},
+ 'Duarte Lopes':{pont:'Sim',farda:'Incompleto',apps:{bech:4,fund:4},ati:['Organização',4],kf:true},
+ 'Eva Moreira':{pont:'Sim',farda:'Sim',apps:{bech:5,fund:4},ati:['Responsabilidade',4],kf:true},
+ 'Filipe Santos':{pont:'Sim',farda:'Sim',apps:{bech:2,fund:3},ati:['Autocontrolo',3],kf:true,subs:{f1:4,f2:3,f3:2},micros:{'f3-0':true,'f3-1':false}},
+ 'Gabriela Nunes':{pont:'Sim',farda:'Sim',apps:{bech:4,fund:4},ati:['Organização',5],kf:true},
+ 'Hugo Pires':{pont:'Sim',farda:'Sim',apps:{bech:3,fund:3},ati:['Responsabilidade',3],kf:true,subs:{b1:4,b2:3,b3:3,b4:4}}};
+let S={passo:1,publicado:false,aluno:'Ana Ribeiro',auto:{},submetido:false,dados:JSON.parse(JSON.stringify(SEED)),confirmados:{},ajustes:{}};
+const PASSOS=[['Plano de aula','Professor'],['Autoavaliação','Aluno'],['Retificação','Professor'],['Pauta da UC','Automática']];
+const $=s=>document.querySelector(s);
+function nav(){ $('#nav').innerHTML=PASSOS.map((p,i)=>`<button class="${S.passo===i+1?'on':''}" onclick="ir(${i+1})"><span class="n">${i+1}</span><span class="t">${p[0]}<small>${p[1]}</small></span></button>`).join(''); }
+function ir(n){S.passo=n;render();window.scrollTo({top:0,behavior:'smooth'});}
+function tagList(a,cls){return a.map(x=>`<span class="tag ${cls}">${x}</span>`).join(' ');}
+
+function passo1(){
+ return `<div class="card"><p class="kicker">Plano de aula</p><h2>${PLANO.ficha}</h2>
+ <div class="row"><span>${PLANO.turma}</span><span>${PLANO.uc}</span><span>${PLANO.data}</span></div></div>
+ <div class="grid2"><div class="card"><p class="kicker">Árvore de competências da ficha</p>
+ <p class="note">Cada aparelho (APP) abre-se nas subtécnicas (SUB), os gestos técnicos, e cada subtécnica nas microcompetências (MICRO), o resultado que se vê no prato.</p>
+ <ul class="tree">${PLANO.apps.map(a=>`<li><span class="tag t-app">APP</span><b>${a.nome}</b><ul>${a.subs.map(s=>`<li><span class="tag t-sub">SUB</span>${s.nome}<ul>${s.micros.map(m=>`<li><span class="tag t-mic">MICRO</span>${m}</li>`).join('')}</ul></li>`).join('')}</ul></li>`).join('')}</ul></div>
+ <div><div class="card"><p class="kicker">Obrigatórias em todas as aulas</p>${PLANO.obr.map(o=>`<div style="margin:6px 0"><span class="tag t-obr">OBR</span>${o}</div>`).join('')}</div>
+ <div class="card"><p class="kicker">Conhecimentos da UC</p>${PLANO.knw.map(o=>`<div style="margin:6px 0"><span class="tag t-knw">KNW</span>${o}</div>`).join('')}</div>
+ <div class="card"><p class="kicker">Atitudes à escolha do aluno</p>${tagList(PLANO.ati,'t-ati')}</div></div></div>
+ <div class="card noprint" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+ <span class="note">${S.publicado?'<span class="ok">Plano publicado.</span> Os alunos já o veem na aplicação.':'O professor revê a árvore e publica o plano para a turma.'}</span>
+ ${S.publicado?`<button class="btn" onclick="ir(2)">Ver como aluno →</button>`:`<button class="btn" onclick="S.publicado=true;render()">Publicar plano para a turma</button>`}</div>`;
+}
+
+function lv(key,val,onc){return `<div class="levels">${[5,4,3,2,1].map(n=>`<button class="${val===n?'on':''}" onclick="${onc}(${JSON.stringify(key).replace(/"/g,"'")},${n})"><b>${n}</b>${NIVEIS[n]}</button>`).join('')}</div>`;}
+function setApp(id,n){S.auto.apps=S.auto.apps||{};S.auto.apps[id]=n;render();}
+function setSub(id,n){S.auto.subs=S.auto.subs||{};S.auto.subs[id]=n;render();}
+function setMic(k,v){S.auto.micros=S.auto.micros||{};S.auto.micros[k]=v;render();}
+function setF(k,v){S.auto[k]=v;render();}
+function setAti(a){S.auto.ati=[a,(S.auto.ati&&S.auto.ati[1])||null];render();}
+function setAtiN(k,n){S.auto.ati=[S.auto.ati?S.auto.ati[0]:null,n];render();}
+function completo(){const a=S.auto;if(!a.pont||!a.farda||!a.apps||!a.ati||!a.ati[0]||!a.ati[1])return false;
+ for(const ap of PLANO.apps){const v=a.apps[ap.id];if(!v)return false;if(v===3)for(const s of ap.subs){const sv=(a.subs||{})[s.id];if(!sv)return false;if(sv<=2)for(let i=0;i<s.micros.length;i++)if((a.micros||{})[s.id+'-'+i]===undefined)return false;}}return true;}
+function submeter(){S.dados[S.aluno]=Object.assign({kf:true},JSON.parse(JSON.stringify(S.auto)));S.submetido=true;delete S.confirmados[S.aluno];render();}
+function trocarAluno(v){S.aluno=v;S.auto={};S.submetido=false;render();}
+function sugestoes(){const out=[];const a=S.auto;for(const ap of PLANO.apps)for(const s of ap.subs){const sv=(a.subs||{})[s.id];if(sv&&sv<=2)s.micros.forEach((m,i)=>{if((a.micros||{})[s.id+'-'+i]===false)out.push(`<b>${s.nome}:</b> “${m}” ainda não. Repete este gesto na próxima aula e pede ao professor para observar.`);});}return out;}
+
+function passo2(){
+ if(!S.publicado)return `<div class="card"><p class="kicker">Autoavaliação</p><p>O professor ainda não publicou o plano.</p><button class="btn" onclick="ir(1)">Ir ao plano de aula</button></div>`;
+ const a=S.auto;
+ let h=`<div class="card"><p class="kicker">Autoavaliação do aluno</p><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2>${PLANO.ficha}</h2>
+ <label class="note">Entrar como <select onchange="trocarAluno(this.value)">${ALUNOS.map(n=>`<option ${n===S.aluno?'selected':''}>${n}</option>`).join('')}</select></label></div></div>`;
+ if(S.submetido){const sg=sugestoes();return h+`<div class="card"><p class="kicker">Enviado</p><h3>Obrigado, ${S.aluno.split(' ')[0]}. A tua autoavaliação foi para o professor.</h3>
+ ${sg.length?`<p class="kicker" style="margin-top:14px">Sugestões para a próxima aula</p>${sg.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}`:'<p class="note">Sem pontos a rever nesta aula.</p>'}
+ <div class="noprint" style="margin-top:14px;display:flex;gap:8px"><button class="btn" onclick="ir(3)">Ver como professor →</button><button class="btn ghost" onclick="S.auto={};S.submetido=false;render()">Refazer</button></div></div>`;}
+ h+=`<div class="card"><p class="kicker">Antes de começar</p><div class="grid2"><div><b>Pontualidade</b><div class="check">${['Sim','Não','Atrasado 10 min'].map(v=>`<button class="${a.pont===v?'on':''}" onclick="setF('pont','${v}')">${v}</button>`).join('')}</div></div>
+ <div><b>Fardamento e higiene pessoal completos</b><div class="check">${['Sim','Não','Incompleto'].map(v=>`<button class="${a.farda===v?'on':''}" onclick="setF('farda','${v}')">${v}</button>`).join('')}</div></div></div></div>`;
+ for(const ap of PLANO.apps){const v=(a.apps||{})[ap.id];
+  h+=`<div class="card"><p class="kicker"><span class="tag t-app">APP</span>Aparelho</p><h3>${ap.nome}</h3><p class="note">Como correu? Se escolheres 3, abrimos os gestos técnicos para perceber onde precisaste de ajuda.</p>${lv(ap.id,v,'setApp')}`;
+  if(v===3){h+=`<div class="sublist"><p class="kicker"><span class="tag t-sub">SUB</span>Gestos técnicos de ${ap.nome}</p>`;
+   for(const s of ap.subs){const sv=(a.subs||{})[s.id];h+=`<div style="margin:10px 0"><b>${s.nome}</b>${lv(s.id,sv,'setSub')}`;
+    if(sv&&sv<=2){h+=`<div style="margin-top:8px;padding:8px 12px;background:#fff;border-radius:8px;border:1px solid var(--line)"><p class="kicker" style="margin-bottom:2px"><span class="tag t-mic">MICRO</span>O que saiu no prato?</p>${s.micros.map((m,i)=>{const k=s.id+'-'+i;const mv=(a.micros||{})[k];return `<div class="micro"><span>${m}</span><span class="yn"><button class="s ${mv===true?'on':''}" onclick="setMic('${k}',true)">Sim</button><button class="n ${mv===false?'on':''}" onclick="setMic('${k}',false)">Ainda não</button></span></div>`;}).join('')}</div>`;}
+    h+=`</div>`;}
+   h+=`</div>`;}
+  h+=`</div>`;}
+ h+=`<div class="card"><p class="kicker"><span class="tag t-ati">ATI</span>Atitude que escolheste trabalhar hoje</p><div class="check">${PLANO.ati.map(x=>`<button class="${a.ati&&a.ati[0]===x?'on':''}" onclick="setAti('${x}')">${x}</button>`).join('')}</div>
+ ${a.ati&&a.ati[0]?lv('ati',a.ati[1],'setAtiN'):''}</div>
+ <div class="card noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">${completo()?'Tudo preenchido.':'Responde a tudo para poderes enviar.'}</span><button class="btn" ${completo()?'':'disabled'} onclick="submeter()">Enviar ao professor</button></div>`;
+ return h;
+}
+
+function nivelFinal(nome,ap){const aj=(S.ajustes[nome]||{})[ap];return aj||S.dados[nome].apps[ap];}
+function alertas(nome){const d=S.dados[nome];const out=[];const vals=Object.values(d.apps);
+ if(vals.every(v=>v===5)&&!d.kf)out.push('Deu 5 em tudo, mas não tem registos no KitchenFlow nesta aula');
+ if(d.farda!=='Sim')out.push('Fardamento: '+d.farda.toLowerCase());
+ if(d.pont!=='Sim')out.push('Pontualidade: '+d.pont.toLowerCase());
+ if(vals.some(v=>v<=2))out.push('Nível baixo num aparelho: confirmar e combinar repetição');
+ return out;}
+function ajustar(nome,ap,v){S.ajustes[nome]=S.ajustes[nome]||{};S.ajustes[nome][ap]=+v;S.confirmados[nome]=true;render();}
+function confirmarBloco(){for(const n of ALUNOS)if(!alertas(n).length)S.confirmados[n]=true;render();}
+function passo3(){
+ const comAl=ALUNOS.filter(n=>alertas(n).length).length;
+ let h=`<div class="card"><p class="kicker">Retificação do professor</p><h2>Só se revê o que a aplicação sinaliza</h2>
+ <p class="note" style="margin-top:6px">A base é a autoavaliação dos alunos. A aplicação assinala ${comAl} caso${comAl===1?'':'s'} a rever, e os outros confirmam-se de uma vez.</p>
+ <div class="noprint" style="margin-top:10px"><button class="btn sage" onclick="confirmarBloco()">Confirmar em bloco os alunos sem alertas</button></div></div>
+ <div class="card" style="overflow-x:auto"><table><thead><tr><th>Aluno</th>${PLANO.apps.map(a=>`<th class="num">${a.nome}</th>`).join('')}<th>Atitude</th><th>Alertas</th><th>Estado</th></tr></thead><tbody>`;
+ for(const n of ALUNOS){const d=S.dados[n];const al=alertas(n);
+  h+=`<tr class="${al.length&&!S.confirmados[n]?'flag':''}"><td><b>${n}</b>${n===S.aluno&&S.submetido?' <span class="tag t-app">agora</span>':''}</td>
+  ${PLANO.apps.map(a=>`<td class="num"><select onchange="ajustar('${n}','${a.id}',this.value)">${[5,4,3,2,1].map(v=>`<option ${nivelFinal(n,a.id)===v?'selected':''}>${v}</option>`).join('')}</select>${(S.ajustes[n]||{})[a.id]&&S.ajustes[n][a.id]!==d.apps[a.id]?`<div class="note">aluno: ${d.apps[a.id]}</div>`:''}</td>`).join('')}
+  <td>${d.ati[0]} <span class="pill">${d.ati[1]}</span></td>
+  <td>${al.length?al.map(x=>`<div class="alert">⚠ ${x}</div>`).join(''):'<span class="note">—</span>'}</td>
+  <td>${S.confirmados[n]?'<span class="ok">Confirmado</span>':`<button class="btn ghost noprint" style="padding:5px 10px;font-size:12px" onclick="S.confirmados['${n}']=true;render()">Confirmar</button>`}</td></tr>`;}
+ h+=`</tbody></table><p class="note" style="margin-top:8px">Para corrigir um nível, muda-o na tabela: o valor do aluno fica guardado ao lado.</p></div>
+ <div class="card noprint" style="text-align:right"><button class="btn" onclick="ir(4)">Ver pauta →</button></div>`;
+ return h;
+}
+
+function notas(n){const d=S.dados[n];const apps=PLANO.apps.map(a=>nivelFinal(n,a.id));const tec=apps.reduce((x,y)=>x+y,0)/apps.length*4;const ati=d.ati[1]*4;
+ let obr=20;if(d.farda!=='Sim')obr-=4;if(d.pont!=='Sim')obr-=2;if(!d.kf)obr-=4;
+ const fin=tec*0.6+ati*0.2+obr*0.2;return {tec,ati,obr,fin};}
+function cls(v){return v>=14?'g-hi':v>=10?'g-mid':'g-lo';}
+function passo4(){
+ let h=`<div class="card"><p class="kicker">Pauta da UC</p><h2>${PLANO.uc}</h2><div class="row"><span>${PLANO.turma}</span><span>Escala 0 a 20</span><span>Técnica 60% · Atitude 20% · Obrigatórias 20% (pesos de demonstração)</span></div></div>
+ <div class="card" style="overflow-x:auto"><table><thead><tr><th>Aluno</th><th class="num">Técnica</th><th class="num">Atitude</th><th class="num">Obrigatórias</th><th class="num">Nota</th><th>Estado</th></tr></thead><tbody>`;
+ const tot=[];
+ for(const n of ALUNOS){const r=notas(n);tot.push(r.fin);h+=`<tr><td><b>${n}</b></td><td class="num">${r.tec.toFixed(1)}</td><td class="num">${r.ati.toFixed(1)}</td><td class="num">${r.obr.toFixed(1)}</td><td class="num"><span class="score ${cls(r.fin)}">${r.fin.toFixed(1)}</span></td><td>${S.confirmados[n]?'<span class="ok">Validada</span>':'<span class="note">Por confirmar</span>'}</td></tr>`;}
+ const media=tot.reduce((a,b)=>a+b,0)/tot.length;
+ h+=`</tbody><tfoot><tr><td><b>Média da turma</b></td><td></td><td></td><td></td><td class="num"><span class="score">${media.toFixed(1)}</span></td><td></td></tr></tfoot></table>
+ <p class="note" style="margin-top:8px">Técnica: média dos níveis dos aparelhos × 4. Atitude: nível da atitude escolhida × 4. Obrigatórias: parte de 20 e desconta fardamento, pontualidade e falta de registos no KitchenFlow.</p></div>
+ <div class="card noprint" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="ir(3)">← Voltar à retificação</button><button class="btn" onclick="window.print()">Imprimir pauta</button></div>`;
+ return h;
+}
+function render(){nav();$('#main').innerHTML=[passo1,passo2,passo3,passo4][S.passo-1]();}
+render();
+</script>
+</body>
+</html>
